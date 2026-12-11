@@ -1,0 +1,313 @@
+@prefix rw: <https://example.org/research-workflow/v1#> .
+@prefix amo: <http://purl.org/spar/amo/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Valide com model.ttl disponível ao motor e sem inferência OWL.
+rw:SnapshotShape a sh:NodeShape ;
+    sh:targetNode rw:MapVersion ;
+    sh:sparql [
+        sh:message "O arquivo deve conter exatamente uma versão do mapa."@pt-BR ;
+        sh:select """
+            PREFIX rw: <https://example.org/research-workflow/v1#>
+            SELECT $this WHERE {
+                FILTER (
+                    NOT EXISTS { ?version a rw:MapVersion . } ||
+                    EXISTS {
+                        ?first a rw:MapVersion .
+                        ?second a rw:MapVersion .
+                        FILTER (?first != ?second)
+                    }
+                )
+            }
+        """
+    ] .
+
+rw:VersionShape a sh:NodeShape ;
+    sh:targetClass rw:MapVersion ;
+    sh:nodeKind sh:IRI ;
+    sh:property [ sh:path prov:specializationOf ; sh:nodeKind sh:IRI ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path prov:wasRevisionOf ; sh:nodeKind sh:IRI ; sh:maxCount 1 ] ;
+    sh:property [ sh:path rw:rootThesis ; sh:maxCount 1 ;
+        sh:or ( [ sh:class rw:Thesis ] [ sh:class rw:Hypothesis ] ) ] .
+
+rw:CanvasNodeShape a sh:NodeShape ;
+    sh:targetClass rw:CanvasNode ;
+    sh:nodeKind sh:IRI ;
+    sh:xone ( [ sh:class rw:Statement ] [ sh:class rw:EvidenceSummary ] [ sh:class rw:Resource ]
+        [ sh:class rw:Test ] [ sh:class rw:Development ] [ sh:class rw:Verification ] ) ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:pattern "\\S" ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> ] ) ] ;
+    sh:property [ sh:path rw:description ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:pattern "\\S" ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> ] ) ] ;
+    sh:property [ sh:path rw:report ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:pattern "\\S" ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> ] ) ] ;
+    sh:property [ sh:path rw:reportResource ; sh:nodeKind sh:IRI ] ;
+    sh:or ( [ sh:class rw:Hypothesis ]
+        [ sh:property [ sh:path rw:status ; sh:minCount 1 ] ] ) ;
+    sh:property [ sh:path rw:status ; sh:maxCount 1 ;
+        sh:in ( rw:Draft rw:InReview rw:Reviewed rw:Unsubstantiated rw:Corroborated rw:Refuted
+            rw:Assumed rw:Recorded rw:Planned rw:InProgress rw:Completed rw:Passed rw:Failed rw:Waived ) ] .
+
+rw:StatementShape a sh:NodeShape ;
+    sh:targetClass rw:Statement ;
+    sh:or ( [ sh:class rw:Assumption ] [ sh:class rw:Hypothesis ]
+        [ sh:property [ sh:path rw:status ; sh:in ( rw:Draft rw:InReview rw:Reviewed ) ] ] ) .
+
+rw:AssumptionShape a sh:NodeShape ;
+    sh:targetClass rw:Assumption ;
+    sh:property [ sh:path rw:status ; sh:in ( rw:Assumed ) ] ;
+    sh:not [ sh:class rw:Hypothesis ] ;
+    sh:not [ sh:class rw:Thesis ] .
+
+rw:ThesisShape a sh:NodeShape ;
+    sh:targetClass rw:Thesis ;
+    sh:not [ sh:class rw:Hypothesis ] .
+
+rw:HypothesisShape a sh:NodeShape ;
+    sh:targetClass rw:Hypothesis ;
+    sh:property [ sh:path rw:status ; sh:in ( rw:Unsubstantiated rw:Assumed rw:Corroborated rw:Refuted ) ;
+        sh:message "O status da hipótese pode ficar em branco ou ser Não fundamentada, Assumida, Corroborada ou Refutada."@pt-BR ] ;
+    sh:property [ sh:path rw:refines ; sh:nodeKind sh:IRI ;
+        sh:or ( [ sh:class rw:Thesis ] [ sh:class rw:Hypothesis ] ) ] ;
+    sh:sparql [
+        sh:message "O refinamento de hipóteses deve ser acíclico."@pt-BR ;
+        sh:select """
+            PREFIX rw: <https://example.org/research-workflow/v1#>
+            SELECT $this WHERE { $this rw:refines+ $this . }
+        """
+    ] .
+
+rw:ToulminShape a sh:NodeShape ;
+    sh:targetSubjectsOf rw:hasEvidence, rw:hasWarrant, rw:hasBacking, rw:hasQualifier, rw:hasRebuttal ;
+    sh:nodeKind sh:IRI ;
+    sh:class rw:Statement ;
+    sh:not [ sh:class rw:Assumption ] ;
+    sh:property [ sh:path rw:hasEvidence ; sh:class amo:Evidence ; sh:node rw:EvidenceUseShape ] ;
+    sh:property [ sh:path rw:hasWarrant ; sh:class amo:Warrant ; sh:node rw:TextOrLinkRoleShape ] ;
+    sh:property [ sh:path rw:hasBacking ; sh:class amo:Backing ; sh:node rw:TextOrLinkRoleShape ] ;
+    sh:property [ sh:path rw:hasQualifier ; sh:class amo:Qualifier ; sh:node rw:TextOrLinkRoleShape ] ;
+    sh:property [ sh:path rw:hasRebuttal ; sh:class amo:Rebuttal ; sh:node rw:TextOrLinkRoleShape ] ;
+    sh:sparql [
+        sh:message "Cada ocorrência de Toulmin pertence a uma única afirmação e tem um único papel."@pt-BR ;
+        sh:select """
+            PREFIX rw: <https://example.org/research-workflow/v1#>
+            SELECT $this ?value WHERE {
+                $this ?role ?value .
+                ?other ?otherRole ?value .
+                FILTER (?role IN (rw:hasEvidence, rw:hasWarrant, rw:hasBacking, rw:hasQualifier, rw:hasRebuttal))
+                FILTER (?otherRole IN (rw:hasEvidence, rw:hasWarrant, rw:hasBacking, rw:hasQualifier, rw:hasRebuttal))
+                FILTER ($this != ?other || ?role != ?otherRole)
+            }
+        """
+    ] .
+
+rw:BackingLinkShape a sh:NodeShape ;
+    sh:targetSubjectsOf amo:backs ;
+    sh:class amo:Backing ;
+    sh:property [ sh:path amo:backs ; sh:class amo:Warrant ] ;
+    sh:sparql [
+        sh:message "O respaldo e a garantia devem pertencer à mesma afirmação."@pt-BR ;
+        sh:select """
+            PREFIX amo: <http://purl.org/spar/amo/>
+            PREFIX rw: <https://example.org/research-workflow/v1#>
+            SELECT $this ?value WHERE {
+                $this amo:backs ?value .
+                FILTER NOT EXISTS {
+                    ?claim rw:hasBacking $this ; rw:hasWarrant ?value .
+                }
+            }
+        """
+    ] .
+
+rw:EvidenceUseShape a sh:NodeShape ;
+    sh:nodeKind sh:IRI ;
+    sh:property [ sh:path rw:expresses ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:class rw:EvidenceSummary ] [ sh:class rw:Resource ] [ sh:class rw:Statement ;
+        sh:not [ sh:class rw:Assumption ] ] )
+    ] .
+
+rw:TextOrLinkRoleShape a sh:NodeShape ;
+    sh:nodeKind sh:IRI ;
+    sh:xone (
+        [ sh:property [ sh:path rw:roleText ; sh:maxCount 0 ] ;
+          sh:property [ sh:path rw:expresses ; sh:minCount 1 ; sh:maxCount 1 ;
+            sh:or ( [ sh:class rw:Statement ] [ sh:class rw:Resource ] ) ] ]
+        [ sh:property [ sh:path rw:expresses ; sh:maxCount 0 ] ;
+          sh:property [ sh:path rw:roleText ; sh:minCount 1 ; sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ; sh:pattern "\\S" ] ]
+    ) .
+
+rw:ResourceShape a sh:NodeShape ;
+    sh:targetClass rw:Resource ;
+    sh:property [ sh:path rw:status ; sh:in ( rw:Draft rw:Recorded ) ] ;
+    sh:property [ sh:path rw:resourceKind ; sh:maxCount 1 ;
+        sh:in ( rw:Source rw:Dataset rw:Result rw:Analysis ) ] .
+
+rw:AssumedHypothesisShape a sh:NodeShape ;
+    sh:targetSubjectsOf rw:assumesHypothesis ;
+    sh:or ( [ sh:class rw:Statement ; sh:not [ sh:class rw:Assumption ] ] [ sh:class rw:Development ] ) ;
+    sh:property [ sh:path rw:assumesHypothesis ; sh:class rw:Hypothesis ] ;
+    sh:sparql [
+        sh:message "A cadeia de premissas entre hipóteses deve ser acíclica."@pt-BR ;
+        sh:select """
+            PREFIX rw: <https://example.org/research-workflow/v1#>
+            SELECT $this WHERE { $this rw:assumesHypothesis+ $this . }
+        """
+    ] .
+
+rw:EnablementShape a sh:NodeShape ;
+    sh:targetSubjectsOf rw:enables ;
+    sh:class rw:Development ;
+    sh:property [ sh:path rw:enables ;
+        sh:or ( [ sh:class rw:Development ] [ sh:class rw:Test ] ) ] .
+
+rw:VerificationGateShape a sh:NodeShape ;
+    sh:targetSubjectsOf rw:requiresVerification ;
+    sh:or ( [ sh:class rw:Development ] [ sh:class rw:Test ] ) ;
+    sh:property [ sh:path rw:requiresVerification ; sh:class rw:Test ] .
+
+rw:ResourceFlowShape a sh:NodeShape ;
+    sh:targetSubjectsOf rw:uses, rw:produces ;
+    sh:class rw:Test ;
+    sh:property [ sh:path rw:uses ; sh:class rw:Resource ] ;
+    sh:property [ sh:path rw:produces ; sh:class rw:Resource ] .
+
+rw:SupportsShape a sh:NodeShape ;
+    sh:targetSubjectsOf rw:supports ;
+    sh:class rw:Resource ;
+    sh:property [ sh:path rw:supports ; sh:nodeKind sh:IRI ; sh:class rw:Hypothesis ] .
+
+rw:InvestigationShape a sh:NodeShape ;
+    sh:targetSubjectsOf rw:tests ;
+    sh:class rw:Test ;
+    sh:property [ sh:path rw:tests ; sh:or ( [ sh:class rw:Hypothesis ] [ sh:class rw:Development ] ) ] .
+
+rw:EvidenceSummaryShape a sh:NodeShape ;
+    sh:targetClass rw:EvidenceSummary ;
+    sh:property [ sh:path rw:status ; sh:in ( rw:Draft rw:Recorded ) ] ;
+    sh:or (
+        [ sh:not [ sh:property [ sh:path rw:status ; sh:in ( rw:Recorded ) ] ] ]
+        [ sh:property [ sh:path rw:report ; sh:minCount 1 ] ]
+    ) .
+
+rw:RequiredNodeShape a sh:NodeShape ;
+    sh:targetSubjectsOf rw:requires, rw:requiresVerification ;
+    sh:targetObjectsOf rw:enables ;
+    sh:or ( [ sh:class rw:Test ] [ sh:class rw:Development ] [ sh:class rw:Verification ] ) ;
+    sh:sparql [
+        sh:message "Os pré-requisitos devem ser acíclicos."@pt-BR ;
+        sh:select """
+            PREFIX rw: <https://example.org/research-workflow/v1#>
+            SELECT $this WHERE { $this (rw:requires|^rw:enables|rw:requiresVerification)+ $this . }
+        """
+    ] ;
+    sh:sparql [
+        sh:message "Um nó iniciado ou concluído tem um pré-requisito pendente."@pt-BR ;
+        sh:select """
+            PREFIX rw: <https://example.org/research-workflow/v1#>
+            SELECT $this ?value WHERE {
+                $this rw:status ?status ; (rw:requires|^rw:enables|rw:requiresVerification)+ ?value .
+                FILTER (?status IN (rw:InProgress, rw:Completed, rw:Passed, rw:Failed))
+                FILTER NOT EXISTS { ?value a rw:Development ; rw:status rw:Completed . }
+                FILTER NOT EXISTS {
+                    ?value a ?verificationType ; rw:status rw:Passed .
+                    FILTER (?verificationType IN (rw:Verification, rw:Test))
+                }
+                FILTER NOT EXISTS {
+                    ?value a ?verificationType ; rw:status rw:Waived ; rw:waiverReason ?reason .
+                    FILTER (?verificationType IN (rw:Verification, rw:Test))
+                    FILTER (REGEX(STR(?reason), "\\\\S"))
+                }
+            }
+        """
+    ] .
+
+rw:TestShape a sh:NodeShape ;
+    sh:targetClass rw:Test ;
+    sh:property [ sh:path rw:status ; sh:in ( rw:Planned rw:InProgress rw:Completed rw:Passed rw:Failed rw:Waived ) ] ;
+    sh:or (
+        [ sh:not [ sh:property [ sh:path rw:status ; sh:in ( rw:Completed rw:Passed rw:Failed ) ] ] ]
+        [ sh:property [ sh:path rw:report ; sh:minCount 1 ] ]
+    ) ;
+    sh:property [ sh:path rw:criterion ; sh:class rw:Criterion ] ;
+    sh:property [ sh:path rw:requires ;
+        sh:or ( [ sh:class rw:Development ] [ sh:class rw:Verification ] ) ] ;
+    sh:node rw:WaiverShape .
+
+rw:DevelopmentShape a sh:NodeShape ;
+    sh:targetClass rw:Development ;
+    sh:property [ sh:path rw:status ; sh:in ( rw:Planned rw:InProgress rw:Completed ) ] ;
+    sh:or (
+        [ sh:not [ sh:property [ sh:path rw:status ; sh:in ( rw:Completed ) ] ] ]
+        [ sh:property [ sh:path rw:report ; sh:minCount 1 ] ]
+    ) .
+
+rw:VerificationShape a sh:NodeShape ;
+    sh:targetClass rw:Verification ;
+    sh:property [ sh:path rw:status ; sh:in ( rw:Planned rw:InProgress rw:Passed rw:Failed rw:Waived ) ] ;
+    sh:or (
+        [ sh:not [ sh:property [ sh:path rw:status ; sh:in ( rw:Passed rw:Failed ) ] ] ]
+        [ sh:property [ sh:path rw:report ; sh:minCount 1 ] ]
+    ) ;
+    sh:property [ sh:path rw:requires ; sh:nodeKind sh:IRI ; sh:class rw:Development ] ;
+    sh:node rw:WaiverShape .
+
+rw:WaiverShape a sh:NodeShape ;
+    sh:property [ sh:path rw:waiverReason ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:pattern "\\S" ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> ] ) ] ;
+    sh:or (
+        [ sh:property [ sh:path rw:status ; sh:hasValue rw:Waived ] ;
+          sh:property [ sh:path rw:waiverReason ; sh:minCount 1 ] ]
+        [ sh:not [ sh:property [ sh:path rw:status ; sh:hasValue rw:Waived ] ] ;
+          sh:property [ sh:path rw:waiverReason ; sh:maxCount 0 ] ]
+    ) .
+
+rw:CriterionShape a sh:NodeShape ;
+    sh:targetClass rw:Criterion ;
+    sh:property [ sh:path rw:metric ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:pattern "\\S" ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> ] ) ] ;
+    sh:property [ sh:path rw:scope ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:pattern "\\S" ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> ] ) ] ;
+    sh:property [ sh:path rw:comparator ; sh:maxCount 1 ;
+        sh:in ( rw:LessThanOrEqual rw:GreaterThanOrEqual rw:Equal ) ] ;
+    sh:property [ sh:path rw:threshold ; sh:maxCount 1 ; sh:class qudt:QuantityValue ;
+        sh:node rw:ThresholdShape ] ;
+    sh:or (
+        [ sh:property [ sh:path rw:comparator ; sh:maxCount 0 ] ;
+          sh:property [ sh:path rw:threshold ; sh:maxCount 0 ] ]
+        [ sh:property [ sh:path rw:comparator ; sh:minCount 1 ] ;
+          sh:property [ sh:path rw:threshold ; sh:minCount 1 ] ]
+    ) .
+
+rw:ThresholdShape a sh:NodeShape ;
+    sh:property [ sh:path qudt:numericValue ; sh:datatype xsd:decimal ;
+        sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path qudt:hasUnit ; sh:nodeKind sh:IRI ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+rw:AssessmentShape a sh:NodeShape ;
+    sh:targetClass rw:Assessment ;
+    sh:property [ sh:path rw:basedOnTest ; sh:minCount 1 ; sh:maxCount 1 ; sh:class rw:Test ;
+        sh:node [ sh:or (
+            [ sh:property [ sh:path rw:status ; sh:hasValue rw:Completed ] ]
+            [ sh:property [ sh:path rw:status ; sh:hasValue rw:Passed ] ]
+            [ sh:property [ sh:path rw:status ; sh:hasValue rw:Failed ] ]
+        ) ] ] ;
+    sh:property [ sh:path rw:assessedHypothesis ; sh:minCount 1 ; sh:maxCount 1 ; sh:class rw:Hypothesis ] ;
+    sh:property [ sh:path rw:outcome ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( rw:Supports rw:Contradicts rw:Inconclusive ) ] ;
+    sh:property [ sh:path rw:rationale ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:pattern "\\S" ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> ] ) ] ;
+    sh:sparql [
+        sh:message "A hipótese avaliada deve estar entre as que o teste investiga."@pt-BR ;
+        sh:select """
+            PREFIX rw: <https://example.org/research-workflow/v1#>
+            SELECT $this ?value WHERE {
+                $this rw:basedOnTest ?test ; rw:assessedHypothesis ?value .
+                FILTER NOT EXISTS { ?test rw:tests ?value . }
+            }
+        """
+    ] .
+

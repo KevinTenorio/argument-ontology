@@ -1,0 +1,31 @@
+mapear todo o processo de pesquisa
+
+juntar com o kit-pesquisa
+
+servirá como trilho para o kit-pesquisa
+
+tudo estruturado
+
+montar grafo de corpus - cada referência deve ter a decomposição de toulin, o grafo do argumento, abstract e oq já tem hoje
+
+registrar objetivos
+
+kanban/fluxograma de atividades
+
+coisas q tem hj no painel, mas de forma estruturada e repensada
+
+melhorar algoritmo de otimização de posicionamento de grafos
+
+a partir de cada afirmação do grafo, ter um verificador que avalia se ela é testável, o que seria necessário para testar ela ou sustentar a afirmação (como se fosse a primeira metade da skill confrontar afirmações, antes de tentar refutar. seria possível partir de uma afirmação solta e retornar apenas com os nós seguintes, sem chegar a verificar se eles corroboram ou não a afirmação)
+
+fazer estudo e revisão cutting edge de metodologia científica, automatização da pesquisa, modelagem de pesquisa, etc.
+
+glossário/wiki
+
+relatórios em cada teste, revisão bibliográfica, etc.
+
+aulas
+
+recomendar juntar todos os nós de referência em um só chamado "corpus da pesquisa"
+
+recomendação de escrever os turtles com textos diretos nos nomes, para que alguém entenda do que se trata apenas pelo título e sem precisar ler a descrição, sem se preocupar tanto em ser breve.

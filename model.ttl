@@ -1,0 +1,93 @@
+@prefix rw: <https://example.org/research-workflow/v1#> .
+@prefix amo: <http://purl.org/spar/amo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://example.org/research-workflow/v1> a owl:Ontology ;
+    rdfs:label "Perfil de workflow de pesquisa"@pt-BR ;
+    owl:versionInfo "0.3" .
+
+rw:MapVersion a owl:Class ; rdfs:subClassOf prov:Entity .
+rw:CanvasNode a owl:Class .
+rw:Statement a owl:Class ; rdfs:subClassOf rw:CanvasNode .
+rw:Thesis a owl:Class ; rdfs:subClassOf rw:Statement .
+rw:Hypothesis a owl:Class ; rdfs:subClassOf rw:Statement .
+rw:Assumption a owl:Class ; rdfs:subClassOf rw:Statement .
+
+rw:EvidenceSummary a owl:Class ; rdfs:subClassOf rw:CanvasNode, prov:Entity .
+rw:Test a owl:Class ; rdfs:subClassOf rw:CanvasNode, prov:Plan .
+rw:Development a owl:Class ; rdfs:subClassOf rw:CanvasNode, prov:Plan .
+rw:Verification a owl:Class ; rdfs:subClassOf rw:CanvasNode, prov:Plan .
+rw:Resource a owl:Class ; rdfs:subClassOf rw:CanvasNode, prov:Entity .
+rw:ResourceKind a owl:Class .
+rw:Criterion a owl:Class .
+rw:Assessment a owl:Class ; rdfs:subClassOf prov:Entity .
+rw:NodeStatus a owl:Class .
+rw:Outcome a owl:Class .
+rw:Comparator a owl:Class .
+
+rw:rootThesis a owl:ObjectProperty ; rdfs:domain rw:MapVersion ; rdfs:range rw:Statement .
+rw:status a owl:ObjectProperty ; rdfs:domain rw:CanvasNode ; rdfs:range rw:NodeStatus .
+rw:description a owl:DatatypeProperty ; rdfs:domain rw:CanvasNode .
+rw:report a owl:DatatypeProperty ; rdfs:domain rw:CanvasNode .
+rw:reportResource a owl:ObjectProperty ; rdfs:domain rw:CanvasNode .
+rw:expresses a owl:ObjectProperty ; rdfs:domain amo:ArgumentationEntity .
+rw:roleText a owl:DatatypeProperty ; rdfs:domain amo:ArgumentationEntity .
+rw:refines a owl:ObjectProperty ; rdfs:domain rw:Hypothesis ; rdfs:range rw:Statement .
+rw:hasEvidence a owl:ObjectProperty ; rdfs:domain rw:Statement ; rdfs:range amo:Evidence .
+rw:hasWarrant a owl:ObjectProperty ; rdfs:domain rw:Statement ; rdfs:range amo:Warrant .
+rw:hasBacking a owl:ObjectProperty ; rdfs:domain rw:Statement ; rdfs:range amo:Backing .
+rw:hasQualifier a owl:ObjectProperty ; rdfs:domain rw:Statement ; rdfs:range amo:Qualifier .
+rw:hasRebuttal a owl:ObjectProperty ; rdfs:domain rw:Statement ; rdfs:range amo:Rebuttal .
+rw:tests a owl:ObjectProperty ; rdfs:domain rw:Test ;
+    rdfs:range [ a owl:Class ; owl:unionOf ( rw:Hypothesis rw:Development ) ] .
+rw:enables a owl:ObjectProperty ; rdfs:domain rw:Development ;
+    rdfs:range [ a owl:Class ; owl:unionOf ( rw:Test rw:Development ) ] .
+rw:assumesHypothesis a owl:ObjectProperty ; rdfs:range rw:Hypothesis ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( rw:Statement rw:Development ) ] .
+rw:requiresVerification a owl:ObjectProperty ; rdfs:range rw:Test ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( rw:Test rw:Development ) ] .
+rw:uses a owl:ObjectProperty ; rdfs:domain rw:Test ; rdfs:range rw:Resource .
+rw:produces a owl:ObjectProperty ; rdfs:domain rw:Test ; rdfs:range rw:Resource .
+rw:supports a owl:ObjectProperty ; rdfs:domain rw:Resource ; rdfs:range rw:Hypothesis .
+rw:resourceKind a owl:ObjectProperty ; rdfs:domain rw:Resource ; rdfs:range rw:ResourceKind .
+rw:criterion a owl:ObjectProperty ; rdfs:domain rw:Test ; rdfs:range rw:Criterion .
+rw:metric a owl:DatatypeProperty ; rdfs:domain rw:Criterion .
+rw:scope a owl:DatatypeProperty ; rdfs:domain rw:Criterion .
+rw:comparator a owl:ObjectProperty ; rdfs:domain rw:Criterion ; rdfs:range rw:Comparator .
+rw:threshold a owl:ObjectProperty ; rdfs:domain rw:Criterion .
+rw:requires a owl:ObjectProperty ; rdfs:domain rw:CanvasNode ; rdfs:range rw:CanvasNode .
+rw:waiverReason a owl:DatatypeProperty ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( rw:Test rw:Verification ) ] .
+rw:basedOnTest a owl:ObjectProperty ; rdfs:domain rw:Assessment ; rdfs:range rw:Test .
+rw:assessedHypothesis a owl:ObjectProperty ; rdfs:domain rw:Assessment ; rdfs:range rw:Hypothesis .
+rw:outcome a owl:ObjectProperty ; rdfs:domain rw:Assessment ; rdfs:range rw:Outcome .
+rw:rationale a owl:DatatypeProperty ; rdfs:domain rw:Assessment .
+
+rw:Draft a rw:NodeStatus .
+rw:InReview a rw:NodeStatus .
+rw:Reviewed a rw:NodeStatus .
+rw:Unsubstantiated a rw:NodeStatus ; rdfs:label "Não fundamentada"@pt-BR .
+rw:Corroborated a rw:NodeStatus ; rdfs:label "Corroborada"@pt-BR .
+rw:Refuted a rw:NodeStatus ; rdfs:label "Refutada"@pt-BR .
+rw:Assumed a rw:NodeStatus .
+rw:Recorded a rw:NodeStatus .
+rw:Planned a rw:NodeStatus .
+rw:InProgress a rw:NodeStatus .
+rw:Completed a rw:NodeStatus .
+rw:Passed a rw:NodeStatus .
+rw:Failed a rw:NodeStatus .
+rw:Waived a rw:NodeStatus .
+
+rw:Supports a rw:Outcome .
+rw:Contradicts a rw:Outcome .
+rw:Inconclusive a rw:Outcome .
+rw:LessThanOrEqual a rw:Comparator .
+rw:GreaterThanOrEqual a rw:Comparator .
+rw:Equal a rw:Comparator .
+
+rw:Source a rw:ResourceKind .
+rw:Dataset a rw:ResourceKind .
+rw:Result a rw:ResourceKind .
+rw:Analysis a rw:ResourceKind .

@@ -1,0 +1,19 @@
+PREFIX rw: <https://example.org/research-workflow/v1#>
+
+# Um resultado por pré-requisito pendente. Execute sobre uma única versão válida.
+SELECT DISTINCT ?node ?blocker WHERE {
+    ?node (rw:requires|^rw:enables|rw:requiresVerification)+ ?blocker .
+    FILTER NOT EXISTS {
+        ?blocker a rw:Development ; rw:status rw:Completed .
+    }
+    FILTER NOT EXISTS {
+        ?blocker a ?kind ; rw:status rw:Passed .
+        FILTER (?kind IN (rw:Verification, rw:Test))
+    }
+    FILTER NOT EXISTS {
+        ?blocker a ?kind ; rw:status rw:Waived ; rw:waiverReason ?reason .
+        FILTER (?kind IN (rw:Verification, rw:Test))
+        FILTER (REGEX(STR(?reason), "\\S"))
+    }
+}
+ORDER BY ?node ?blocker
