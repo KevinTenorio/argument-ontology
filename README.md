@@ -30,17 +30,3 @@ Abra o endereço `http://127.0.0.1:...` exibido no terminal. O servidor escolhe 
 - **Validar SHACL** executa a validação do estado atual com `model.ttl` e `shapes.ttl`. As pendências aparecem em um relatório e o botão de salvar continua disponível.
 
 O app usa o navegador local e SQLite. Os dados e versões ficam na máquina em que você executa o servidor.
-
-## Sugestões para próximas iterações
-
-Estas sugestões vieram do mapa do manuscrito FVDAM e do mapeamento do projeto de geração automática de testes e de 13 artigos.
-
-| Sugestão | Caso de uso |
-|---|---|
-| Qualificar o papel de cada entrada de teste | O T1 combina parâmetros de geometria e materiais da A61, uma referência numérica 3D e um protocolo que fixa o critério. Hoje todos entram por `rw:uses`. |
-| Representar a execução separadamente do teste planejado | A A62 terá rodadas por sistema, idealização do cruzamento, malha e forma do fio. Cada execução pode fixar a configuração, a versão do código e a saída correspondente. |
-| Vincular a avaliação aos recursos que sustentam seu juízo | O resultado da A13 sustenta H1 no caso-base, enquanto a A14 serve de exploração para H3. Uma avaliação poderia referenciar o resultado exato e explicitar o escopo desse uso. |
-| Explicitar disponibilidade de entradas e estado da evidência | A geometria da A61 está incompleta e bloqueia a A62. O modelo atual representa o fechamento do conjunto de dados como trabalho preparatório. H2 também ilustra a falta de um estado inconclusivo na hipótese. |
-| Representar perguntas abertas e sua hierarquia | No projeto de geração automática de testes, uma hipótese de trabalho atravessa parte das quatro perguntas de pesquisa. Perguntas e subperguntas precisam de vínculos próprios. |
-| Registrar observações quantitativas junto ao resultado | No Req2Test-Bench, a taxa de passagem e a proporção de testes com detecção equivalente à referência têm condições e denominadores próprios. Uma observação precisa identificar a métrica, o valor, a população, o numerador, o denominador e a configuração aplicáveis. |
-| Mostrar atribuição e tipo de avaliação e de investigação | O painel pode identificar quem realizou a avaliação e distinguir resultados relatados pelos autores, reanálises, replicações e interpretações bibliográficas. O tipo de investigação também permite identificar revisões de literatura. |

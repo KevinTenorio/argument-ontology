@@ -1,0 +1,170 @@
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rw: <https://example.org/research-workflow/v1#> .
+@prefix ui: <https://example.org/research-workflow/ui#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:argumenta:07a855b9-55d9-4f70-9700-48b7d81a6bbe> a rw:Resource ;
+    rdfs:label "FVDAM 2D tem >= 5% nas 9 constantes elásticas para todas as frações volumétricas e Ef/Em dos FRCM do escopo em comparação com 3D"@pt-BR ;
+    ui:x 449.0 ;
+    ui:y 252.0 ;
+    rw:resourceKind rw:Analysis ;
+    rw:status rw:Draft ;
+    rw:supports <urn:argumenta:14bbdff4-319f-465d-b34f-34363565e2d0>,
+        <urn:argumenta:72fe1ea5-03ff-4317-9fa4-b53f299ff422>,
+        <urn:argumenta:9fed9fd3-58a7-4789-9c4b-9386a3b531f3> .
+
+<urn:argumenta:22149d3a-7aa7-48f7-aabf-474b4e7c4cc1> a rw:Development ;
+    rdfs:label "Modelador e Homogeneizador FEM 3D multifásico"@pt-BR ;
+    ui:x 1607.0 ;
+    ui:y 789.0 ;
+    rw:enables <urn:argumenta:1f679338-550e-4702-a05b-da143eec6827>,
+        <urn:argumenta:2fff07d4-1c64-4a0b-8057-535edfdbd253>,
+        <urn:argumenta:6ae20fc3-464e-4dd2-847b-42211254eacc> ;
+    rw:status rw:Completed .
+
+<urn:argumenta:22f8d0de8990425eb30079e2f120d911> a rw:MapVersion ;
+    rdfs:label "Pesquisa sem título"@pt-BR ;
+    prov:generatedAtTime "2026-12-11T01:51:58.643447+00:00"^^xsd:dateTime ;
+    prov:specializationOf <urn:argumenta:e6615b6a8b124f0aaebdb1344a2329dd> ;
+    prov:wasGeneratedBy <urn:argumenta:16dcc26acab34b82a3300b7c0a27d16e> ;
+    prov:wasRevisionOf <urn:argumenta:97643340156c4292837e132d400debbf> ;
+    rw:rootThesis <urn:argumenta:c6fb55fa-f44e-450f-8a63-e16188923383> .
+
+<urn:argumenta:2d5927ca-5b9a-4ca8-96ce-d8a787b4481d> a rw:Development ;
+    rdfs:label "Modelo 3d em Homogeneizador FTT"@pt-BR ;
+    ui:x 1014.0 ;
+    ui:y 793.0 ;
+    rw:enables <urn:argumenta:6ae20fc3-464e-4dd2-847b-42211254eacc> ;
+    rw:status rw:Completed .
+
+<urn:argumenta:81592cb0-a69c-46e5-94ff-432db7b5ff94> a rw:Test ;
+    rdfs:label "Teste de benchmark"@pt-BR ;
+    ui:x -171.0 ;
+    ui:y 739.0 ;
+    rw:status rw:Completed ;
+    rw:tests <urn:argumenta:f93d3b1d-b37e-407c-a3b0-51e445508a3e> .
+
+<urn:argumenta:a594ff64-1002-4473-9fbf-e3ba8adc233c> a rw:Test ;
+    rdfs:label "Homogeneização de célula unitária de alvenaria e comparação com dados experimentais e de outros modelos"@pt-BR ;
+    ui:x -254.0 ;
+    ui:y 195.0 ;
+    rw:status rw:Completed ;
+    rw:tests <urn:argumenta:23468b14-3860-425a-9ff5-af1bd17bde3c> ;
+    rw:uses <urn:argumenta:a3df3437-4542-4141-ba88-4e6c9343f885> .
+
+<urn:argumenta:cf2cb28a-9c0d-464f-af67-6262a9b870ce> a rw:Resource ;
+    rdfs:label "Parâmetros dos outros tipos de fibra"@pt-BR ;
+    ui:x 265.0 ;
+    ui:y 764.0 ;
+    rw:resourceKind rw:Source ;
+    rw:status rw:Draft ;
+    rw:supports <urn:argumenta:14bbdff4-319f-465d-b34f-34363565e2d0> .
+
+<urn:argumenta:16dcc26acab34b82a3300b7c0a27d16e> a prov:Activity ;
+    prov:endedAtTime "2026-12-11T01:51:58.643447+00:00"^^xsd:dateTime .
+
+<urn:argumenta:6988a4c1-75c3-4a70-8733-1c4178998331> a rw:Resource ;
+    rdfs:label "Mapa de erro Vf x Ef/Em"@pt-BR ;
+    ui:x 608.0 ;
+    ui:y 820.0 ;
+    rw:resourceKind rw:Dataset ;
+    rw:status rw:Recorded ;
+    rw:supports <urn:argumenta:14bbdff4-319f-465d-b34f-34363565e2d0> .
+
+<urn:argumenta:98093ca7-9b1c-4ab7-875a-c6da5bd06a74> a rw:Resource ;
+    rdfs:label "Geometria dos modelos 3d não importam "@pt-BR ;
+    ui:x 848.0 ;
+    ui:y 272.0 ;
+    rw:status rw:Recorded ;
+    rw:supports <urn:argumenta:0d8bf259-6a44-4b61-8610-86cf8ad39336>,
+        <urn:argumenta:72fe1ea5-03ff-4317-9fa4-b53f299ff422> .
+
+<urn:argumenta:a2f4c46d-3b29-47bb-8838-8602f7303aed> a rw:Hypothesis ;
+    rdfs:label "A fibra pode ser simplificada como isotrópica na etapa particionada do FRCM"@pt-BR ;
+    ui:x 48.0 ;
+    ui:y 142.0 ;
+    rw:status rw:Assumed .
+
+<urn:argumenta:a3df3437-4542-4141-ba88-4e6c9343f885> a rw:Resource ;
+    rdfs:label "Parâmetros das fases da célula unitária de alvenaria"@pt-BR ;
+    ui:x -192.0 ;
+    ui:y 477.0 ;
+    rw:resourceKind rw:Dataset ;
+    rw:status rw:Recorded .
+
+<urn:argumenta:c6fb55fa-f44e-450f-8a63-e16188923383> a rw:Hypothesis ;
+    rdfs:label "É possível e vantajoso usar uma sequência de células 2D com FVDAM para homogeneizar uma alvenaria reforçada com FRCM no escopo"@pt-BR ;
+    ui:x 689.0 ;
+    ui:y -320.0 ;
+    rw:assumesHypothesis <urn:argumenta:0d8bf259-6a44-4b61-8610-86cf8ad39336>,
+        <urn:argumenta:23468b14-3860-425a-9ff5-af1bd17bde3c>,
+        <urn:argumenta:72fe1ea5-03ff-4317-9fa4-b53f299ff422>,
+        <urn:argumenta:9fed9fd3-58a7-4789-9c4b-9386a3b531f3> .
+
+<urn:argumenta:ea1343de-8a9b-4b5b-912b-42338fc04051> a rw:Hypothesis ;
+    rdfs:label "A rotação na matriz de rigidez do FRCM não afeta o resultado"@pt-BR ;
+    ui:x 181.0 ;
+    ui:y 290.0 ;
+    rw:status rw:Assumed .
+
+<urn:argumenta:f93d3b1d-b37e-407c-a3b0-51e445508a3e> a rw:Development ;
+    rdfs:label "Células unitárias fitted à superfícies curvas"@pt-BR ;
+    ui:x 9.0 ;
+    ui:y 1008.0 ;
+    rw:enables <urn:argumenta:1f679338-550e-4702-a05b-da143eec6827>,
+        <urn:argumenta:2fff07d4-1c64-4a0b-8057-535edfdbd253> ;
+    rw:status rw:Completed .
+
+<urn:argumenta:1f679338-550e-4702-a05b-da143eec6827> a rw:Test ;
+    rdfs:label "Teste de Discretização"@pt-BR ;
+    ui:x 1151.0 ;
+    ui:y 214.0 ;
+    rw:status rw:Completed ;
+    rw:tests <urn:argumenta:0d8bf259-6a44-4b61-8610-86cf8ad39336> .
+
+<urn:argumenta:23468b14-3860-425a-9ff5-af1bd17bde3c> a rw:Hypothesis ;
+    rdfs:label "A FVDAM 2D homogeniza bem a alvenaria no escopo"@pt-BR ;
+    ui:x -253.0 ;
+    ui:y -61.0 ;
+    rw:status rw:Corroborated .
+
+<urn:argumenta:2fff07d4-1c64-4a0b-8057-535edfdbd253> a rw:Test ;
+    rdfs:label "Teste de Parametrização"@pt-BR ;
+    ui:x 893.0 ;
+    ui:y 1086.0 ;
+    rw:produces <urn:argumenta:6988a4c1-75c3-4a70-8733-1c4178998331> ;
+    rw:status rw:Completed .
+
+<urn:argumenta:6ae20fc3-464e-4dd2-847b-42211254eacc> a rw:Test ;
+    rdfs:label "Comparação de resultados entre modelos FEM (em etapas) e FFT (completo)"@pt-BR ;
+    ui:x 1175.0 ;
+    ui:y 569.0 ;
+    rw:produces <urn:argumenta:98093ca7-9b1c-4ab7-875a-c6da5bd06a74> ;
+    rw:status rw:Completed .
+
+<urn:argumenta:9fed9fd3-58a7-4789-9c4b-9386a3b531f3> a rw:Hypothesis ;
+    rdfs:label "A FVDAM 2D homogeniza bem a FRCM no escopo"@pt-BR ;
+    ui:x 295.0 ;
+    ui:y -28.0 ;
+    rw:assumesHypothesis <urn:argumenta:72fe1ea5-03ff-4317-9fa4-b53f299ff422>,
+        <urn:argumenta:a2f4c46d-3b29-47bb-8838-8602f7303aed>,
+        <urn:argumenta:ea1343de-8a9b-4b5b-912b-42338fc04051> .
+
+<urn:argumenta:0d8bf259-6a44-4b61-8610-86cf8ad39336> a rw:Hypothesis ;
+    rdfs:label "Células FVDM 2D convergem rápido, comparado às 3d"@pt-BR ;
+    ui:x 988.0 ;
+    ui:y -12.0 ;
+    rw:status rw:Corroborated .
+
+<urn:argumenta:14bbdff4-319f-465d-b34f-34363565e2d0> a rw:Hypothesis ;
+    rdfs:label "As fibras e matrizes no escopo apresentam caraterísticas  (Vf e Ef/Em) dentro do mapa estudado na parametrização"@pt-BR ;
+    ui:x 333.0 ;
+    ui:y 474.0 .
+
+<urn:argumenta:72fe1ea5-03ff-4317-9fa4-b53f299ff422> a rw:Hypothesis ;
+    rdfs:label "A estratégia de homogeneização em etapas não prejudica o resultado significativamente"@pt-BR ;
+    ui:x 713.0 ;
+    ui:y -26.0 ;
+    rw:status rw:Corroborated .
+
